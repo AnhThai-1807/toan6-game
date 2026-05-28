@@ -1,0 +1,548 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THỬ THÁCH TOÁN HỌC LỚP 6</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Baloo 2', cursive;
+    background:linear-gradient(to bottom,#fff9d6,#dff6ff);
+    min-height:100vh;
+    overflow-x:hidden;
+    color:#333;
+}
+
+body::before{
+    content:"📐 📏 ➕ 🎯";
+    position:fixed;
+    top:20px;
+    left:20px;
+    font-size:40px;
+    opacity:0.08;
+}
+
+body::after{
+    content:"📚 ✏️ 🧮";
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    font-size:40px;
+    opacity:0.08;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:25px;
+}
+
+.title{
+    text-align:center;
+    font-size:52px;
+    color:#ff7f50;
+    margin-bottom:10px;
+    text-shadow:2px 2px white;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:24px;
+    margin-bottom:35px;
+}
+
+.grid{
+    display:grid;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 8px 16px rgba(0,0,0,0.1);
+    transition:0.3s;
+    animation:fadeIn 0.6s ease;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card.done{
+    background:#e8fff1;
+    border:3px solid #55efc4;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.question-title{
+    font-size:26px;
+    color:#0984e3;
+    margin-bottom:15px;
+}
+
+.question-text{
+    font-size:22px;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.options{
+    display:grid;
+    gap:12px;
+}
+
+.option{
+    padding:14px;
+    border-radius:15px;
+    border:2px solid #dfe6e9;
+    background:#f8fbff;
+    cursor:pointer;
+    transition:0.25s;
+    font-size:20px;
+}
+
+.option:hover{
+    background:#dff9fb;
+    transform:scale(1.02);
+}
+
+.option.selected{
+    background:#74b9ff;
+    color:white;
+    border-color:#0984e3;
+}
+
+.correct{
+    background:#55efc4 !important;
+    border-color:#00b894 !important;
+    animation:glow 0.5s;
+    color:#000;
+}
+
+.wrong{
+    background:#fab1a0 !important;
+    border-color:#d63031 !important;
+    animation:shake 0.4s;
+    color:#000;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+@keyframes glow{
+    0%{box-shadow:0 0 0px #55efc4;}
+    100%{box-shadow:0 0 15px #00b894;}
+}
+
+.diagram{
+    margin:20px auto;
+    text-align:center;
+}
+
+svg{
+    max-width:100%;
+}
+
+.buttons{
+    text-align:center;
+    margin-top:35px;
+}
+
+button{
+    padding:16px 35px;
+    border:none;
+    border-radius:18px;
+    font-size:24px;
+    margin:10px;
+    cursor:pointer;
+    font-family:'Baloo 2', cursive;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#submitBtn{
+    background:#00b894;
+    color:white;
+}
+
+#resetBtn{
+    background:#fdcb6e;
+}
+
+#result{
+    margin-top:30px;
+    text-align:center;
+    font-size:34px;
+    font-weight:bold;
+    color:#6c5ce7;
+    animation:pop 0.6s;
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.music-btn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:#ff7675;
+    color:white;
+    font-size:26px;
+    cursor:pointer;
+    z-index:999;
+}
+
+@media(max-width:768px){
+
+    .title{
+        font-size:36px;
+    }
+
+    .question-text{
+        font-size:19px;
+    }
+
+    .option{
+        font-size:18px;
+    }
+
+    button{
+        width:90%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+<div class="container">
+
+<h1 class="title">📐 THỬ THÁCH TOÁN HỌC LỚP 6 🎯</h1>
+
+<div class="subtitle">
+Các con hãy đọc kĩ từng câu hỏi và chọn đáp án đúng nhé!
+</div>
+
+<div class="grid">
+
+<div class="card" data-answer="B">
+
+<div class="question-title">Câu 1 – Chu vi trong thực tế</div>
+
+<div class="question-text">
+Một mảnh vườn hình chữ nhật có chiều dài 12m và chiều rộng 5m.
+Chu vi mảnh vườn là bao nhiêu?
+</div>
+
+<div class="diagram">
+<svg width="250" height="140">
+<rect x="30" y="30" width="180" height="80" fill="#c8f7c5" stroke="#2d3436" stroke-width="3"/>
+<text x="100" y="20" font-size="18">12m</text>
+<text x="220" y="80" font-size="18">5m</text>
+</svg>
+</div>
+
+<div class="options">
+<div class="option">A. 17m</div>
+<div class="option">B. 34m</div>
+<div class="option">C. 60m</div>
+<div class="option">D. 24m</div>
+</div>
+
+</div>
+
+<div class="card" data-answer="C">
+
+<div class="question-title">Câu 2 – Diện tích trồng trọt</div>
+
+<div class="question-text">
+Một thửa ruộng hình chữ nhật dài 20m, rộng 8m.
+Diện tích thửa ruộng là:
+</div>
+
+<div class="diagram">
+<svg width="260" height="150">
+<rect x="30" y="35" width="190" height="85" fill="#ffeaa7" stroke="#2d3436" stroke-width="3"/>
+<text x="105" y="25" font-size="18">20m</text>
+<text x="225" y="85" font-size="18">8m</text>
+</svg>
+</div>
+
+<div class="options">
+<div class="option">A. 28m²</div>
+<div class="option">B. 56m²</div>
+<div class="option">C. 160m²</div>
+<div class="option">D. 320m²</div>
+</div>
+
+</div>
+
+<div class="card" data-answer="B">
+
+<div class="question-title">Câu 3 – Hình học</div>
+
+<div class="question-text">
+Quan sát hình dưới đây và cho biết có bao nhiêu góc nhọn trong hình.
+</div>
+
+<div class="diagram">
+<svg width="250" height="200">
+<line x1="30" y1="30" x2="220" y2="170" stroke="black" stroke-width="4"/>
+<line x1="220" y1="40" x2="40" y2="170" stroke="black" stroke-width="4"/>
+</svg>
+</div>
+
+<div class="options">
+<div class="option">A. 1 góc nhọn</div>
+<div class="option">B. 2 góc nhọn</div>
+<div class="option">C. 3 góc nhọn</div>
+<div class="option">D. 4 góc nhọn</div>
+</div>
+
+</div>
+
+<div class="card" data-answer="B">
+
+<div class="question-title">Câu 4 – Trung điểm đoạn thẳng</div>
+
+<div class="question-text">
+Đoạn thẳng AB dài 10cm. M là trung điểm của AB.
+Độ dài đoạn AM là:
+</div>
+
+<div class="diagram">
+<svg width="320" height="100">
+<line x1="40" y1="50" x2="280" y2="50" stroke="black" stroke-width="4"/>
+<circle cx="40" cy="50" r="5" fill="black"/>
+<circle cx="160" cy="50" r="5" fill="red"/>
+<circle cx="280" cy="50" r="5" fill="black"/>
+<text x="35" y="80">A</text>
+<text x="155" y="80">M</text>
+<text x="275" y="80">B</text>
+<text x="130" y="30">10cm</text>
+</svg>
+</div>
+
+<div class="options">
+<div class="option">A. 2cm</div>
+<div class="option">B. 5cm</div>
+<div class="option">C. 10cm</div>
+<div class="option">D. 20cm</div>
+</div>
+
+</div>
+
+<div class="card" data-answer="C">
+
+<div class="question-title">Câu 5 – Xác suất sự kiện</div>
+
+<div class="question-text">
+Trong hộp có 3 viên bi đỏ và 2 viên bi xanh.
+Xác suất lấy được viên bi đỏ là:
+</div>
+
+<div class="diagram">
+<div style="font-size:45px;">
+🔴 🔴 🔴 🔵 🔵
+</div>
+</div>
+
+<div class="options">
+<div class="option">A. 1/5</div>
+<div class="option">B. 2/5</div>
+<div class="option">C. 3/5</div>
+<div class="option">D. 5/5</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="buttons">
+<button id="submitBtn">NỘP BÀI</button>
+<button id="resetBtn">LÀM LẠI</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<audio id="bgMusic" autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+    const options = card.querySelectorAll(".option");
+
+    options.forEach(option=>{
+
+        option.addEventListener("click",()=>{
+
+            options.forEach(o=>o.classList.remove("selected"));
+
+            option.classList.add("selected");
+
+            card.classList.add("done");
+
+        });
+
+    });
+
+});
+
+document.getElementById("submitBtn").addEventListener("click",()=>{
+
+    let score = 0;
+
+    cards.forEach(card=>{
+
+        const correct = card.dataset.answer;
+
+        const options = card.querySelectorAll(".option");
+
+        options.forEach(option=>{
+
+            option.classList.remove("correct","wrong");
+
+            if(option.classList.contains("selected")){
+
+                if(option.innerText.startsWith(correct)){
+
+                    option.classList.add("correct");
+
+                    score++;
+
+                }else{
+
+                    option.classList.add("wrong");
+
+                }
+
+            }
+
+        });
+
+    });
+
+    let message = "";
+
+    if(score === 5){
+
+        message = "🎉 Xuất sắc!";
+
+    }else if(score >=3){
+
+        message = "👏 Rất tốt!";
+
+    }else{
+
+        message = "💪 Cố gắng thêm nhé!";
+
+    }
+
+    document.getElementById("result").innerHTML =
+    `Con trả lời đúng ${score}/5 câu.<br>${message}`;
+
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+
+    cards.forEach(card=>{
+
+        const options = card.querySelectorAll(".option");
+
+        options.forEach(option=>{
+
+            option.classList.remove("selected","correct","wrong");
+
+        });
+
+        card.classList.remove("done");
+
+    });
+
+    document.getElementById("result").innerHTML = "";
+
+});
+
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.2;
+
+function toggleMusic(){
+
+    const btn = document.querySelector(".music-btn");
+
+    if(music.paused){
+
+        music.play();
+
+        btn.innerHTML = "🔊";
+
+    }else{
+
+        music.pause();
+
+        btn.innerHTML = "🔈";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+```
